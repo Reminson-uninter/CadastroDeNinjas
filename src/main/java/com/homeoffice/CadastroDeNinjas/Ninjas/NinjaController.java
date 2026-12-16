@@ -1,4 +1,4 @@
-package com.homeoffice.CadastroDeNinjas;
+package com.homeoffice.CadastroDeNinjas.Ninjas;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
