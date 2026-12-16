@@ -1,10 +1,14 @@
-package com.homeoffice.CadastroDeNinjas;
+package com.homeoffice.CadastroDeNinjas.Ninjas;
 
+import com.homeoffice.CadastroDeNinjas.Missoes.MissoesModel;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 //Entity transfoma uma classe em uma entidade do DB
 @Entity
-@Table(name = "tb_cadastro_de_ninjas")//Tabela da entidade
+//Tabela da entidade
+@Table(name = "tb_cadastro_de_ninjas")
 public class NinjaModel {
 
     @Id //Para preenchimento de id
@@ -14,6 +18,7 @@ public class NinjaModel {
     private String nome;
     private String email;
     private int idade;
+    private List<MissoesModel> missoes;
 
     // Construtor vazio obrigatório para o JPA/Hibernate
     public NinjaModel() {
