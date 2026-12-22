@@ -3,7 +3,15 @@ package com.homeoffice.CadastroDeNinjas.Ninjas;
 import com.homeoffice.CadastroDeNinjas.Missoes.MissoesModel;
 import jakarta.persistence.*;
 
+<<<<<<< HEAD
 @Entity
+=======
+import java.util.List;
+
+//Entity transfoma uma classe em uma entidade do DB
+@Entity
+//Tabela da entidade
+>>>>>>> 096ba72ba3a16088481e0a078cb2a9e286422f01
 @Table(name = "tb_cadastro_de_ninjas")
 public class NinjaModel {
 
@@ -14,6 +22,7 @@ public class NinjaModel {
     private String nome;
     private String email;
     private int idade;
+    private List<MissoesModel> missoes;
 
     //@ManyToOne Um ninja tem uma unica missão
     @ManyToOne
