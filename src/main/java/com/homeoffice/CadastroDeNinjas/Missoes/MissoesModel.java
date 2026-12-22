@@ -1,20 +1,28 @@
 package com.homeoffice.CadastroDeNinjas.Missoes;
 
+import com.homeoffice.CadastroDeNinjas.Ninjas.NinjaModel;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "tb_cadastro_missoes")
 public class MissoesModel {
-    @Id //Para preenchimento de id
+
+    @Id // Para preenchimento de id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nome;
     private String dificuldade;
-    private  String ninja;
+
+    // @OneToMany: uma missão pode ter vários ninjas
+    @OneToMany(mappedBy = "missoes") //mappedBy é usado para conectar duas tabelas por meio de chave estrangeira
+    private List<NinjaModel> ninjas;
 
     public MissoesModel() {
-
     }
+
     public MissoesModel(String nome, String dificuldade) {
         this.nome = nome;
         this.dificuldade = dificuldade;
@@ -43,10 +51,12 @@ public class MissoesModel {
     public void setDificuldade(String dificuldade) {
         this.dificuldade = dificuldade;
     }
-    public String getNinja() {
-        return ninja;
+
+    public List<NinjaModel> getNinjas() {
+        return ninjas;
     }
-    public void setNinja(String ninja) {
-        this.ninja = ninja;
+
+    public void setNinjas(List<NinjaModel> ninjas) {
+        this.ninjas = ninjas;
     }
 }
