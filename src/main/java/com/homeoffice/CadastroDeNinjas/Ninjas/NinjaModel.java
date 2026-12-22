@@ -3,27 +3,25 @@ package com.homeoffice.CadastroDeNinjas.Ninjas;
 import com.homeoffice.CadastroDeNinjas.Missoes.MissoesModel;
 import jakarta.persistence.*;
 
-import java.util.List;
-
-//Entity transfoma uma classe em uma entidade do DB
 @Entity
-//Tabela da entidade
 @Table(name = "tb_cadastro_de_ninjas")
 public class NinjaModel {
 
-    @Id //Para preenchimento de id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nome;
     private String email;
     private int idade;
-    private List<MissoesModel> missoes;
 
-    // Construtor vazio obrigatório para o JPA/Hibernate
+    //@ManyToOne Um ninja tem uma unica missão
+    @ManyToOne
+    @JoinColumn(name = "missoes_id") //foreing key ou chave estrangeira
+    private MissoesModel missoes;
+
     public NinjaModel() {
     }
-
 
     public NinjaModel(String nome, String email, int idade) {
         this.nome = nome;
@@ -61,5 +59,13 @@ public class NinjaModel {
 
     public void setIdade(int idade) {
         this.idade = idade;
+    }
+
+    public MissoesModel getMissoes() {
+        return missoes;
+    }
+
+    public void setMissoes(MissoesModel missoes) {
+        this.missoes = missoes;
     }
 }
